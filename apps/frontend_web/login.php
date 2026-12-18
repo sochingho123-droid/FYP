@@ -1,19 +1,8 @@
 <html lang="zh-Hant" data-style="a" data-theme="light"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--
-    Smart Drop-Check 原型（眼藥水存量評估）· 靜態畫面
-    畫面 1：入口頁（入口 · 入口：所有用家由這裏開始）
-    編號與《操作流程圖》相同。由 2026 年 12 月版原型匯出，匯出日期 2026-12-13。
-  
-    這是靜態版面：只有 HTML 和 CSS，按鈕和連結不會有反應。
-    畫面上的號碼（DEMO-001 至 DEMO-003）、相片、藥單和數字全部是示範資料，並非真實病人資料。
-    樣式全部在同一個資料夾的 style.css，50 個畫面共用；這個檔要和 style.css 放在一起才有樣式。
-    <html data-style="a"> 可改為 b（專業藍）或 c（毛玻璃），預覽另外兩套風格的配色和版面
-    （瓶身示意圖和頂部「風格」字樣仍是經典綠的）；
-    data-theme="light" 鎖定淺色，刪去後會跟隨系統的深淺色設定。
-  -->
-  <title>畫面 1：入口頁｜Smart Drop-Check 原型（入口）</title>
+
+  <title>入口頁Smart Drop-Check 原型（入口）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Schibsted+Grotesk:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
@@ -22,7 +11,7 @@
  <body>
   <header class="top">
    <div class="in">
-    <a class="brand" href="#home">
+    <a class="brand" href="/">
      <svg viewBox="0 0 18 30" aria-hidden="true"><rect x="5" y="0" width="8" height="8" rx="2" fill="currentColor"></rect><rect x="1" y="10" width="16" height="20" rx="5" fill="currentColor" opacity=".85"></rect></svg>
      <span>眼藥水存量評估</span>
      <small>原型</small>
@@ -31,7 +20,7 @@
     <div class="hx" id="hx">
      <button class="hb" data-a="pstyle" aria-label="轉換風格">
       <span class="hbp">風格：</span>經典綠</button>
-     <button class="hb q" data-a="tourGo">？ 教學</button>
+     <button class="hb q" data-a="tourGo">？ 教學</button> 
      <button class="hb lg" data-a="lang" data-notr="" aria-label="轉換語言 Switch language" lang="en">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"></path></svg>EN</button>
     </div>
@@ -60,7 +49,7 @@
       <span class="who">病人</span>
       <h2>我是病人</h2>
       <p>在家影低眼藥水，或者用藥單截圖，核對後交出。用覆診紙上的號碼登入，不用密碼。</p>
-      <a class="btn" href="#patient">進入病人 App</a>
+      <a class="btn" href="/patient">進入病人 App</a>
      </div>
      <div class="role ph">
       <div class="ic">
@@ -69,16 +58,7 @@
       <span class="who">職員 · Ambassador</span>
       <h2>Ambassador 覆核</h2>
       <p>覆診當日核對病人的家中存量，確認後印標籤給醫生。</p>
-      <a class="btn" href="#assess">進入覆核</a>
-     </div>
-     <div class="role dr">
-      <div class="ic">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"></path><path d="M10 13v3a5 5 0 0 0 10 0v-2"></path><circle cx="20" cy="12" r="2"></circle></svg>
-      </div>
-      <span class="who">職員 · 醫生</span>
-      <h2>處方數量計算器</h2>
-      <p>輸入處方，系統按換算表計算配藥量，再扣除已覆核的家中存貨。</p>
-      <a class="btn" href="#doctor">進入計算器</a>
+      <a class="btn" href="/assess">進入覆核</a>
      </div>
      <div class="role rx">
       <div class="ic">
@@ -88,8 +68,7 @@
       <h2>藥劑部管理</h2>
       <p>管理藥物資料、換算表和成本價；查看個案數、節省金額和 AI 數據。</p>
       <div class="two-b">
-       <a class="btn" href="#drugs">藥物資料庫</a>
-       <a class="btn ghost" href="#report">醫院專用頁</a>
+       <a class="btn" href="/pharmacy">藥劑部登入</a>
       </div>
      </div>
     </div>

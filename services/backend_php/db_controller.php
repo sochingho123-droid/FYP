@@ -90,6 +90,28 @@ class Controller
             return false;
         }
     }
+
+    //staff
+    public function staff_login(string $code): int|false {
+        try{
+            $stmt = $this->db->prepare("SELECT * FROM asssess WHERE code = :code");
+            $stmt->bindParam(':code', $code); 
+            $stmt->execute();
+        }catch(\PDOException $e){
+            error_log($e->getMessage());
+            return false;
+        }
+        if($stmt->rowCount() < 1){
+            return false;
+        }
+        $assess = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($assess === false){
+            return false;
+        }else{
+            return intval($assess["id"]);
+        }
+    }
+
     //
     public function get_user_id(int $userid): int|false{
         try{
