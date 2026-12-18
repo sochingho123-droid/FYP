@@ -97,6 +97,41 @@
 
     });
 
+    //staff login page
+    $router->any("/pharmacy", function(){
+        header("Location: /app/frontend_web/pharmacy_login.php");
+        exit();
+    });
+
+    //pharmacy login
+    $router->post("/pharmacy_login/endpoint", function() use($controller){
+        if(isset($_POST["code"]) && isset($_POST["code"])){
+            if(!empty($_POST["code"]) && !empty($_POST["code"])){
+
+                $code = trim($_POST["code"]);
+                $assess_loginid = $controller->staff_login($code);
+                if($assess_loginid === false){
+                    http_response_code(400);
+                    echo json_encode(["status" => "error", "message" => "Invalid code."]);
+                    exit();
+                }
+                session_start();
+                $_SESSION["logged_in_user"] = $assess_loginid;
+                header("Location: /apps/frontend_web/mainpage.php");
+                exit();
+            }else{
+                http_response_code(400);
+                echo json_encode(["status" => "error", "message" => "the code is empty."]);
+                exit();
+            }
+        }else{
+                http_response_code(400);
+                echo json_encode(["status" => "error", "message" => "Please use code to login."]);
+                exit();
+            }
+
+    });
+
 
 
     //login
