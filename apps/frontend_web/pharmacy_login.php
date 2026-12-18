@@ -44,7 +44,7 @@
    <div class="gate card">
     <h1>職員入口</h1>
     <p class="lead">只限職員使用，請輸入職員密碼。</p>
-    <form data-f="gate" action="/assess_login/endpoint" method="POST">
+    <form data-f="gate" action="/pharmacy_login/endpoint" method="POST">
      <label class="fld">
       <span>職員用戶</span><input id="username" name="username" autocomplete="off" maxlength="12" required="" style=""></label>
       <span>職員密碼</span><input id="password" name="password" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required="" style=""></label>
