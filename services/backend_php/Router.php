@@ -105,18 +105,20 @@
 
     //pharmacy login
     $router->post("/pharmacy_login/endpoint", function() use($controller){
-        if(isset($_POST["code"]) && isset($_POST["code"])){
-            if(!empty($_POST["code"]) && !empty($_POST["code"])){
+        if(isset($_POST["username"]) && isset($_POST["username"])){
+            if(!empty($_POST["username"]) && !empty($_POST["username"])){
 
-                $code = trim($_POST["code"]);
-                $assess_loginid = $controller->staff_login($code);
-                if($assess_loginid === false){
+                $username = trim($_POST["username"]);
+                $password = trim($_POST["password"]);
+
+                $pharmacy_loginid = $controller->pharmacy_login($username, $password);
+                if($pharmacy_loginid === false){
                     http_response_code(400);
                     echo json_encode(["status" => "error", "message" => "Invalid code."]);
                     exit();
                 }
                 session_start();
-                $_SESSION["logged_in_user"] = $assess_loginid;
+                $_SESSION["logged_in_user"] = $pharmacy_loginid;
                 header("Location: /apps/frontend_web/mainpage.php");
                 exit();
             }else{

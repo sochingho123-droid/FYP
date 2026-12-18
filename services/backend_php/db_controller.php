@@ -112,6 +112,35 @@ class Controller
         }
     }
 
+    //pharmacy login
+    public function pharmacy_login(string $username, string $password): int|false {
+        try{
+            $stmt = $this->db->prepare("SELECT * FROM pharmacy WHERE username = :username");
+            $stmt->bindParam(':username', $username); 
+            $stmt->execute();
+        }catch(\PDOException $e){
+            error_log($e->getMessage());
+            return false;
+        }
+        if($stmt->rowCount() < 1){
+            return false;
+        }
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($user === false){
+            return false;
+        }
+        if(!isset($user["password"])){
+            throw new \Exception("password not found in db");
+        }
+        
+        $verify = password_verify($password, $user["password"]);
+        if($verify===true){
+            return intval($user["id"]);
+        }else{
+            return false;
+        }
+    }
+
     //
     public function get_user_id(int $userid): int|false{
         try{
