@@ -99,7 +99,7 @@
 
     //staff login page
     $router->any("/pharmacy", function(){
-        header("Location: /app/frontend_web/pharmacy_login.php");
+        header("Location: /apps/frontend_web/pharmacy_login.php");
         exit();
     });
 
