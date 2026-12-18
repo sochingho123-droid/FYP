@@ -106,7 +106,7 @@
     //pharmacy login
     $router->post("/pharmacy_login/endpoint", function() use($controller){
         if(isset($_POST["username"]) && isset($_POST["username"])){
-            if(!empty($_POST["username"]) && !empty($_POST["username"])){
+            if(!empty($_POST["username"]) && !empty($_POST["password"])){
 
                 $username = trim($_POST["username"]);
                 $password = trim($_POST["password"]);
@@ -119,7 +119,7 @@
                 }
                 session_start();
                 $_SESSION["logged_in_user"] = $pharmacy_loginid;
-                header("Location: /apps/frontend_web/mainpage.php");
+                header("Location: /apps/frontend_web/pharmacy_mainpage.php");
                 exit();
             }else{
                 http_response_code(400);
